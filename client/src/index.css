@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans antialiased min-h-screen relative overflow-x-hidden;
+  }
+  
+  /* Animated gradient background applied to body via pseudo-element to not interfere with content */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+    z-index: -1;
+    opacity: 0.4;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/40 shadow-xl;
+  }
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-lg rounded-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-1;
+  }
+  .glass-input {
+    @apply bg-white/50 backdrop-blur-sm border border-gray-200/50 focus:bg-white focus:ring-2 focus:ring-indigo-500/50 transition-all;
+  }
+}
